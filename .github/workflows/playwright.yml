@@ -60,6 +60,21 @@ jobs:
       - name: ⚙️ Create .env File
         run: Copy-Item .env.example .env
 
+      - name: Check Remote Website
+        shell: pwsh
+        run: |
+          try {
+            $response = Invoke-WebRequest `
+            -Uri "https://awesomeqa.com/ui/" `
+            -Method Get `
+            -TimeoutSec 30
+          Write-Host "Website HTTP Status: $($response.StatusCode)"
+          }
+          catch {
+          Write-Host "Website connection failed: $_"
+          throw
+          }
+
       - name: 🧪 Run Playwright Tests
         run: |
           $suite = "${{ github.event.inputs.test_suite || 'test:e2e' }}"
