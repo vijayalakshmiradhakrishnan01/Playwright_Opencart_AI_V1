@@ -26,8 +26,7 @@ on:
         type: choice
         options:
           - chromium
-          - firefox
-          - webkit
+          
         default: "chromium"
       mode:
         description: "Run mode"

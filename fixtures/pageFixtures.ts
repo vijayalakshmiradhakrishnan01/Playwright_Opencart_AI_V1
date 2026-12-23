@@ -26,7 +26,10 @@ type PageFixtures = {
 
 export const test = base.extend<PageFixtures>({
     homePage: async ({ page }, use) => {
-        await page.goto(appUrl);
+        await page.goto(appUrl, {
+    waitUntil: "domcontentloaded",
+    timeout: 60000
+});
         await use(new HomePage(page));
     },
     registrationPage: async ({ page }, use) => {
